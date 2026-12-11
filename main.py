@@ -13,6 +13,9 @@ import os
 # potential, treated as a slow driver ahead of them. It is
 # short, unexpected, self-deprecating rather than blaming
 # anyone else, and easy to repeat to a friend verbatim.
+# Revised after the first kit check: the line stays, and the
+# validator now also rejects double spaces, so the exact
+# 104-character line that was tested is what gets written.
 EXCUSE = (
     "Sorry I'm late \u2014 I got stuck behind my own potential, "
     "and honestly, it drives like it has nowhere to be."
@@ -30,6 +33,8 @@ def validate_excuse(text):
         raise ValueError("excuse must not be only white space")
     if "\n" in text or "\r" in text:
         raise ValueError("excuse must be a single line")
+    if "  " in text or text != text.strip():
+        raise ValueError("excuse must have clean spacing")
     text.encode("utf-8")  # gate requires UTF-8 text
     return text
 
